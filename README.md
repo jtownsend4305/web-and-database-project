@@ -11,8 +11,8 @@ Students and professionals looking for a simple tool to write down quick thought
 ## Key Features
 
 * User registration and login
-* Create new notes
-* View, edit, and delete existing notes
+* Create, view, search, and delete personal notes scoped to the logged-in user
+* Update account details (`userName`, `email`, and `password`) and log out
 
 ---
 
@@ -123,8 +123,7 @@ Registering or logging in stores the logged-in user details in `localStorage` an
 
 ## Future Work and Enhancements
 
-* **Frontend Note Management UI:** Add UI controls on `notes.html` so logged-in users can view saved notes, edit existing notes (`PUT /notes/update/:id`), and delete notes (`DELETE /notes/delete/:id`).
-* **Frontend Account Management & Logout:** Add profile editing (`PUT /users/update/:id`), account deletion (`DELETE /users/delete/:id`), and a logout action that clears `localStorage`.
-* **Session or Token Authentication:** Move from client-side `localStorage` user state to server-managed sessions or JSON Web Tokens (JWT) with ownership checks on note operations.
-* **Improved Validation & Feedback:** Display clear on-page status and error messages in the browser instead of relying primarily on console output.
-* **Note Organization & Search:** Add note titles, tags, timestamps, sorting, and keyword search/filtering as note volume grows.
+- **Inline Note Editing & Grid Layout:** Add UI controls to edit existing notes (`PUT /notes/update/:id`), optional note titles, and a responsive multi-column grid view.
+- **Confirmation & Credential Safeguards:** Add confirmation prompts before irreversible actions (such as deleting a note), double-entry confirmation when changing passwords, and current-password verification when changing email or password.
+- **Session or Token Authentication:** Move from client-side `localStorage` user state to server-managed sessions or JSON Web Tokens (JWT) with server-side ownership checks on note and user routes.
+- **Account Deletion & Richer Validation:** Add a UI option for account deletion (`DELETE /users/delete/:id`), stronger client/server input validation, and clear visual error/success banners.
