@@ -7,10 +7,11 @@
     <link rel="stylesheet" href="styles/style.css">
 </head>
 <body>
-    <nav>
-        <a href="register.html">Register</a>
-        <a href="login.html">Login</a>
-        <a href="notes.html">My Notes</a>
+    <nav id="main-nav">
+        <a href="register.html" id="nav-register">Register</a>
+        <a href="login.html" id="nav-login">Login</a>
+        <a href="notes.html" id="nav-notes">My Notes</a>
+        <button type="button" id="nav-logout" class="nav-btn" style="display: none;">Logout</button>
     </nav>
 
     <main class="container">
@@ -28,6 +29,7 @@
 
             <input type="submit" value="Log In">
         </form>
+        <p id="auth-message" class="status-msg"></p>
     </main>
     <script src="user.js"></script>
 </body>

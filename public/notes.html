@@ -3,31 +3,63 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Create a Note - Quick Notes App</title>
+    <title>My Notes - Quick Notes App</title>
     <link rel="stylesheet" href="styles/style.css">
 </head>
 <body>
-    <nav>
-        <a href="register.html">Register</a>
-        <a href="login.html">Login</a>
-        <a href="notes.html">My Notes</a>
+    <nav id="main-nav">
+        <a href="register.html" id="nav-register">Register</a>
+        <a href="login.html" id="nav-login">Login</a>
+        <a href="notes.html" id="nav-notes">My Notes</a>
+        <button type="button" id="nav-logout" class="nav-btn" style="display: none;">Logout</button>
     </nav>
 
     <main class="container">
-        <img class="banner-image" 
-             src="https://images.unsplash.com/photo-1517842645767-c639042777db?auto=format&fit=crop&w=800&q=80" 
+        <img class="banner-image"
+             src="https://images.unsplash.com/photo-1517842645767-c639042777db?auto=format&fit=crop&w=800&q=80"
              alt="Notebook and coffee on a desk">
 
         <h1>Add a New Note</h1>
         <form id="note-form">
             <div class="form-group">
                 <label for="note-text">Note Details</label>
-                <textarea id="note-text" name="note-text" rows="5" placeholder="Jot something down..." required></textarea>
+                <textarea id="note-text" name="note-text" rows="4" placeholder="Jot something down..." required></textarea>
             </div>
-
             <input type="submit" value="Add Note">
         </form>
+        <p id="note-message" class="status-msg"></p>
+
+        <hr class="divider">
+
+        <h2>Your Notes</h2>
+        <div class="form-group">
+            <label for="note-search">Search Notes</label>
+            <input type="search" id="note-search" placeholder="Search by keyword...">
+        </div>
+        <div id="notes-list" class="notes-list"></div>
+
+        <hr class="divider">
+
+        <h2>Update Account</h2>
+        <form id="account-form">
+            <div class="form-group">
+                <label for="update-username">Username</label>
+                <input type="text" id="update-username" name="update-username" required>
+            </div>
+            <div class="form-group">
+                <label for="update-email">Email</label>
+                <input type="email" id="update-email" name="update-email" required>
+            </div>
+            <div class="form-group">
+                <label for="update-password">New Password (leave blank to keep current)</label>
+                <input type="password" id="update-password" name="update-password">
+            </div>
+            <input type="submit" value="Save Account Changes">
+        </form>
+        <p id="account-message" class="status-msg"></p>
     </main>
+
+    <script src="user.js"></script>
     <script src="notes.js"></script>
 </body>
 </html>

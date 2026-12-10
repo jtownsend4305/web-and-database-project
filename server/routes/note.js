@@ -3,6 +3,14 @@ const Note = require('../models/note.js');
 const router = express.Router();
 
 router
+    .get('/user/:userId', async (req, res) => {
+        try {
+            const notes = await Note.getNotesByUserId(req.params.userId);
+            res.send(notes);
+        } catch (err) {
+            res.status(401).send({ message: err.message });
+        }
+    })
     .post('/create', async (req, res) => {
         try {
             const note = await Note.createNote(req.body);

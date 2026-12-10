@@ -17,6 +17,21 @@ async function createNote(note) {
     return await getNoteById(result.insertId);
 }
 
+// READ: Fetch all notes belonging to a specific user_id
+async function getNotesByUserId(userId) {
+    if (!userId) {
+        throw new Error('userId is required!');
+    }
+
+    const sql = `
+        SELECT note_id, user_id, note_text, created_at
+        FROM notes
+        WHERE user_id = ?
+        ORDER BY created_at DESC, note_id DESC
+    `;
+    return await query(sql, [userId]);
+}
+
 // READ: Fetch a single note by note_id
 async function getNoteById(noteId) {
     const sql = `
@@ -72,6 +87,7 @@ async function deleteNote(noteId) {
 
 module.exports = {
     createNote,
+    getNotesByUserId,
     getNoteById,
     updateNote,
     deleteNote

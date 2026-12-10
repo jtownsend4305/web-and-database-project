@@ -1,6 +1,5 @@
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap');
 
-/* Global Reset & Base Typography */
 * {
     box-sizing: border-box;
     margin: 0;
@@ -15,7 +14,6 @@ body {
     line-height: 1.5;
 }
 
-/* Flexbox Navigation Bar */
 nav {
     display: flex;
     justify-content: center;
@@ -37,9 +35,23 @@ nav a:hover {
     color: #3498db;
 }
 
-/* Container & Form Styling */
+.nav-btn {
+    background-color: #e74c3c;
+    color: #ffffff;
+    border: none;
+    border-radius: 5px;
+    padding: 0.4rem 0.85rem;
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.nav-btn:hover {
+    background-color: #c0392b;
+}
+
 .container {
-    max-width: 480px;
+    max-width: 540px;
     margin: 2.5rem auto;
     padding: 2rem;
     background-color: #ffffff;
@@ -54,7 +66,18 @@ h1 {
     text-align: center;
 }
 
-/* Form Controls */
+h2 {
+    font-size: 1.25rem;
+    color: #1a252f;
+    margin-bottom: 1rem;
+}
+
+.divider {
+    border: none;
+    border-top: 1px solid #e2e8f0;
+    margin: 1.75rem 0;
+}
+
 .form-group {
     margin-bottom: 1rem;
 }
@@ -70,6 +93,7 @@ label {
 input[type="text"],
 input[type="email"],
 input[type="password"],
+input[type="search"],
 textarea {
     width: 100%;
     padding: 0.65rem 0.75rem;
@@ -82,6 +106,7 @@ textarea {
 input[type="text"]:focus,
 input[type="email"]:focus,
 input[type="password"]:focus,
+input[type="search"]:focus,
 textarea:focus {
     border-color: #3498db;
 }
@@ -103,7 +128,6 @@ input[type="submit"]:hover {
     background-color: #2980b9;
 }
 
-/* Image Styling */
 .banner-image {
     display: block;
     width: 100%;
@@ -111,4 +135,50 @@ input[type="submit"]:hover {
     object-fit: cover;
     border-radius: 6px;
     margin-bottom: 1.25rem;
+}
+
+.notes-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+.note-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 1rem;
+    padding: 0.85rem 1rem;
+    background-color: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 6px;
+}
+
+.note-item-text {
+    white-space: pre-wrap;
+    word-break: break-word;
+    flex: 1;
+}
+
+.delete-btn {
+    background-color: #ef4444;
+    color: #ffffff;
+    border: none;
+    border-radius: 5px;
+    padding: 0.35rem 0.7rem;
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+    flex-shrink: 0;
+}
+
+.delete-btn:hover {
+    background-color: #dc2626;
+}
+
+.status-msg,
+.empty-msg {
+    margin-top: 0.65rem;
+    font-size: 0.9rem;
+    color: #4a5568;
 }
