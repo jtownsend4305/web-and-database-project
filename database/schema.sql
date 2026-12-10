@@ -5,6 +5,7 @@ USE quick_notes_db;
 -- 1. User Table (Parent Table)
 CREATE TABLE users (
     user_id INT AUTO_INCREMENT PRIMARY KEY,
+    userName VARCHAR(32) NOT NULL UNIQUE,
     first_name VARCHAR(50) NULL,
     last_name VARCHAR(50) NULL,
     email VARCHAR(100) NOT NULL UNIQUE,
